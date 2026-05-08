@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AstaChiara — Aste immobiliari senza segreti</title>
+<meta name="description" content="La prima piattaforma italiana che spiega le aste immobiliari in modo semplice. Trova, analizza e partecipa alle aste senza consulenti costosi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F2EC;--bg2:#EBE7DE;--bg3:#E0DCD2;
+  --card:#FFFFFF;
+  --ink:#1C1915;--ink2:#5C5850;--ink3:#9A948C;
+  --accent:#BF3A18;--accent2:#E09520;
+  --safe:#1F6B3E;--warn:#A05C0A;--danger:#991C1C;
+  --safe-bg:#EBF5EF;--warn-bg:#FEF3E2;--danger-bg:#FDECEC;
+  --border:rgba(28,25,21,.11);--border2:rgba(28,25,21,.06);
+  --r:14px;--r-sm:8px;--r-xs:5px;
+  --shadow:0 2px 16px rgba(0,0,0,.07);
+  --shadow-lg:0 8px 40px rgba(0,0,0,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:'DM Sans',sans-serif}
+img{display:block;max-width:100%}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:3px}
+
+/* TOPBAR */
+.topbar{background:rgba(245,242,236,.93);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;padding:0 clamp(16px,4vw,48px)}
+.topbar-inner{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.logo{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.3px;flex-shrink:0}
+.logo span{color:var(--accent)}
+.logo-tag{font-size:9px;background:var(--accent);color:#fff;padding:2px 7px;border-radius:99px;letter-spacing:.8px;font-family:'DM Sans',sans-serif;font-weight:500;text-transform:uppercase;margin-left:8px;vertical-align:middle}
+.topbar-nav{display:flex;align-items:center;gap:6px}
+.topbar-btn{padding:7px 16px;border-radius:99px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:none;color:var(--ink2);transition:all .15s}
+.topbar-btn:hover{background:var(--bg2);color:var(--ink)}
+.topbar-btn.primary{background:var(--accent);color:#fff;border-color:transparent}
+.topbar-btn.primary:hover{background:#9e3115}
+
+/* HERO */
+.hero{max-width:1140px;margin:0 auto;padding:72px clamp(16px,4vw,48px) 52px}
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,5.5vw,68px);font-weight:600;line-height:1.05;letter-spacing:-1.5px;max-width:820px;margin-bottom:22px}
+.hero h1 em{color:var(--accent);font-style:italic}
+.hero-sub{font-size:17px;color:var(--ink2);max-width:560px;line-height:1.75;margin-bottom:40px}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap;margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid var(--border)}
+.hero-stat{}
+.hero-stat-n{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;color:var(--ink);line-height:1}
+.hero-stat-l{font-size:12px;color:var(--ink3);margin-top:4px;line-height:1.4}
+.hero-trust{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.trust-badge{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink3)}
+.trust-badge svg{flex-shrink:0}
+
+/* SEARCH STRIP */
+.search-strip{background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:sticky;top:62px;z-index:90;padding:14px clamp(16px,4vw,48px)}
+.search-inner{max-width:1140px;margin:0 auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search-field{flex:1;min-width:180px;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r-sm);padding:0 14px;height:42px;transition:border-color .15s}
+.search-field:focus-within{border-color:var(--accent)}
+.search-field svg{color:var(--ink3);flex-shrink:0}
+.search-field input{flex:1;border:none;background:none;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);outline:none}
+.search-field input::placeholder{color:var(--ink3)}
+.flt{height:42px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--bg);font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ink);padding:0 12px;cursor:pointer;outline:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%239A948C' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;transition:border-color .15s}
+.flt:focus{border-color:var(--accent)}
+.search-btn{height:42px;background:var(--accent);color:#fff;border:none;border-radius:var(--r-sm);font-size:14px;font-weight:500;padding:0 22px;cursor:pointer;transition:background .15s;white-space:nowrap}
+.search-btn:hover{background:#9e3115}
+
+/* MAIN */
+.main{max-width:1140px;margin:0 auto;padding:32px clamp(16px,4vw,48px) 80px}
+.results-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;flex-wrap:wrap;gap:12px}
+.results-info{font-size:13px;color:var(--ink2)}strong{color:var(--ink)}
+.sort-tabs{display:flex;gap:4px}
+.sort-tab{font-size:12px;padding:5px 13px;border:1px solid var(--border);border-radius:99px;background:none;cursor:pointer;color:var(--ink2);font-family:'DM Sans',sans-serif;transition:all .15s}
+.sort-tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* CARDS GRID */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:rgba(28,25,21,.18)}
+.card-photo{height:170px;position:relative;overflow:hidden;flex-shrink:0}
+.card-photo-bg{width:100%;height:100%;object-fit:cover}
+.card-photo-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 40%,rgba(0,0,0,.28))}
+.card-photo-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:64px}
+.photo-apt{background:#dde8f2}
+.photo-villa{background:#daecd8}
+.photo-comm{background:#f0e4d2}
+.photo-land{background:#e8eed6}
+.photo-box{background:#f2e2d0}
+.risk-stripe{position:absolute;bottom:0;left:0;right:0;height:4px}
+.rs-low{background:var(--safe)}.rs-med{background:var(--warn)}.rs-high{background:var(--danger)}
+.card-top-badges{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start}
+.city-chip{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.5px;background:rgba(255,255,255,.88);color:var(--ink);padding:3px 8px;border-radius:99px}
+.risk-chip{font-size:10px;font-weight:500;padding:3px 9px;border-radius:99px}
+.rc-low{background:var(--safe-bg);color:var(--safe)}.rc-med{background:var(--warn-bg);color:var(--warn)}.rc-high{background:var(--danger-bg);color:var(--danger)}
+.card-body{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;line-height:1.3;margin-bottom:10px;color:var(--ink)}
+.card-price{display:flex;align-items:baseline;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.price-base{font-size:24px;font-weight:500;color:var(--accent)}
+.price-mkt{font-size:12px;color:var(--ink3);text-decoration:line-through}
+.price-save{font-size:11px;color:var(--safe);background:var(--safe-bg);padding:2px 7px;border-radius:var(--r-xs);font-weight:500}
+.card-summary{font-size:12.5px;color:var(--ink2);line-height:1.65;margin-bottom:14px;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-footer{display:flex;justify-content:space-between;align-items:center;padding-top:13px;border-top:1px solid var(--border2)}
+.card-date{font-size:11px;color:var(--ink3);font-family:'JetBrains Mono',monospace}
+.card-cta{font-size:12px;font-weight:500;color:var(--accent);background:none;border:1px solid rgba(191,58,24,.3);border-radius:var(--r-xs);padding:5px 11px;cursor:pointer;transition:all .15s}
+.card-cta:hover{background:var(--accent);color:#fff;border-color:transparent}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:80px 20px;color:var(--ink2)}
+.empty h3{font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:10px;color:var(--ink)}
+.empty p{font-size:14px;max-width:340px;margin:0 auto}
+
+/* MODAL OVERLAY */
+.overlay{display:none;position:fixed;inset:0;background:rgba(10,9,7,.65);z-index:200;align-items:flex-end;justify-content:center;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.overlay.open{display:flex}
+.modal{background:var(--card);width:100%;max-width:700px;border-radius:22px 22px 0 0;max-height:92vh;overflow:hidden;display:flex;flex-direction:column;animation:slideup .28s cubic-bezier(.22,1,.36,1)}
+@keyframes slideup{from{transform:translateY(50px);opacity:0}to{transform:none;opacity:1}}
+.modal-pill{width:38px;height:4px;background:var(--bg3);border-radius:99px;margin:14px auto 0}
+.modal-header{padding:16px 24px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;line-height:1.25;flex:1}
+.modal-close{width:34px;height:34px;border:1px solid var(--border);border-radius:50%;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink2);flex-shrink:0;transition:all .15s}
+.modal-close:hover{background:var(--bg2)}
+.modal-body{overflow-y:auto;padding:18px 24px 36px;flex:1}
+
+/* MODAL KPIs */
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:22px}
+.kpi-card{background:var(--bg);border-radius:var(--r-sm);padding:12px 14px}
+.kpi-label{font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--ink3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.kpi-value{font-size:19px;font-weight:500;color:var(--ink)}
+.kpi-value.accent{color:var(--accent)}
+
+/* MODAL SECTIONS */
+.sec-title{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:1.8px;color:var(--ink3);font-family:'JetBrains Mono',monospace;margin:22px 0 10px}
+.detail-table{width:100%}
+.detail-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border2);font-size:13px;gap:16px}
+.detail-row:last-child{border:none}
+.dl{color:var(--ink2)}.dv{font-weight:500;text-align:right;color:var(--ink);max-width:60%}
+
+/* ALERTS */
+.alert{display:flex;gap:11px;padding:11px 13px;border-radius:var(--r-sm);margin-bottom:8px}
+.alert.safe{background:var(--safe-bg);border:1px solid rgba(31,107,62,.18)}
+.alert.warn{background:var(--warn-bg);border:1px solid rgba(160,92,10,.18)}
+.alert.danger{background:var(--danger-bg);border:1px solid rgba(153,28,28,.18)}
+.alert.info{background:#EBF0F8;border:1px solid rgba(25,70,150,.15)}
+.alert-ico{font-size:17px;flex-shrink:0;margin-top:1px}
+.alert.safe .alert-ico{color:var(--safe)}.alert.warn .alert-ico{color:var(--warn)}.alert.danger .alert-ico{color:var(--danger)}.alert.info .alert-ico{color:#1946A0}
+.alert-content{font-size:12.5px;line-height:1.6}
+.alert-content strong{display:block;font-size:13px;margin-bottom:2px}
+.alert.safe .alert-content strong{color:var(--safe)}.alert.warn .alert-content strong{color:var(--warn)}.alert.danger .alert-content strong{color:var(--danger)}.alert.info .alert-content strong{color:#1946A0}
+
+/* STEPS */
+.steps-list{display:flex;flex-direction:column}
+.step-item{display:flex;gap:14px;position:relative}
+.step-item:not(:last-child)::after{content:'';position:absolute;left:15px;top:34px;bottom:0;width:1px;background:var(--border)}
+.step-num{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;margin-top:2px}
+.step-txt{padding-bottom:22px;flex:1}
+.step-t{font-size:14px;font-weight:500;margin-bottom:3px;color:var(--ink)}
+.step-d{font-size:12.5px;color:var(--ink2);line-height:1.6}
+
+/* AI SECTION */
+.ai-panel{margin-top:24px;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.ai-header{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--bg);border-bottom:1px solid var(--border)}
+.ai-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;flex-shrink:0;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.ai-header-title{font-size:14px;font-weight:500;flex:1}
+.ai-run-btn{font-size:12px;font-weight:500;background:var(--accent);color:#fff;border:none;border-radius:var(--r-xs);padding:6px 14px;cursor:pointer;transition:background .15s}
+.ai-run-btn:hover{background:#9e3115}
+.ai-run-btn:disabled{background:var(--ink3);cursor:default}
+.ai-body{padding:16px 18px;min-height:60px;font-size:13px;color:var(--ink2);line-height:1.75}
+.ai-body.loading{color:var(--ink3);font-style:italic}
+.ai-body p{margin-bottom:10px}
+.ai-body p:last-child{margin-bottom:0}
+.cursor{display:inline-block;width:2px;height:14px;background:var(--accent);animation:blink .7s infinite;vertical-align:middle;margin-left:1px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* PDF UPLOAD */
+.pdf-panel{margin-top:20px}
+.pdf-drop{border:2px dashed var(--border);border-radius:var(--r);padding:28px 20px;text-align:center;cursor:pointer;transition:all .2s;background:none}
+.pdf-drop:hover,.pdf-drop.drag{border-color:var(--accent);background:rgba(191,58,24,.04)}
+.pdf-drop-ico{font-size:32px;margin-bottom:10px;opacity:.5}
+.pdf-drop-label{font-size:14px;font-weight:500;color:var(--ink2);margin-bottom:4px}
+.pdf-drop-sub{font-size:12px;color:var(--ink3)}
+.pdf-drop-sub span{color:var(--accent);cursor:pointer;text-decoration:underline}
+#pdf-file-input{display:none}
+.pdf-result{margin-top:16px;background:var(--bg);border-radius:var(--r-sm);padding:14px 16px;font-size:13px;color:var(--ink2);line-height:1.7;display:none}
+.pdf-result.show{display:block}
+.pdf-result-title{font-size:12px;font-weight:500;color:var(--accent);text-transform:uppercase;letter-spacing:.8px;font-family:'JetBrains Mono',monospace;margin-bottom:8px}
+
+/* SETTINGS PANEL */
+.settings-overlay{display:none;position:fixed;inset:0;background:rgba(10,9,7,.6);z-index:300;align-items:center;justify-content:center;padding:16px}
+.settings-overlay.open{display:flex}
+.settings-modal{background:var(--card);border-radius:var(--r);max-width:460px;width:100%;padding:28px;box-shadow:var(--shadow-lg)}
+.settings-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;margin-bottom:6px}
+.settings-sub{font-size:13px;color:var(--ink2);margin-bottom:22px;line-height:1.6}
+.settings-label{font-size:12px;font-weight:500;color:var(--ink2);margin-bottom:6px;display:block}
+.settings-input{width:100%;height:42px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--bg);font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink);padding:0 14px;outline:none;transition:border-color .15s}
+.settings-input:focus{border-color:var(--accent)}
+.settings-note{font-size:11.5px;color:var(--ink3);margin-top:8px;line-height:1.5}
+.settings-note a{color:var(--accent)}
+.settings-actions{display:flex;gap:10px;margin-top:22px;justify-content:flex-end}
+.btn-ghost{padding:8px 18px;border:1px solid var(--border);border-radius:var(--r-sm);background:none;font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer;color:var(--ink2);transition:all .15s}
+.btn-ghost:hover{background:var(--bg2)}
+.btn-save{padding:8px 22px;background:var(--accent);color:#fff;border:none;border-radius:var(--r-sm);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:background .15s}
+.btn-save:hover{background:#9e3115}
+.api-status{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 9px;border-radius:99px;margin-left:8px}
+.api-ok{background:#EBF5EF;color:var(--safe)}.api-no{background:var(--danger-bg);color:var(--danger)}
+
+/* FOOTER */
+.footer{border-top:1px solid var(--border);padding:36px clamp(16px,4vw,48px);text-align:center}
+.footer-inner{max-width:1140px;margin:0 auto;font-size:12.5px;color:var(--ink3);line-height:1.8}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--ink2);margin-bottom:10px}
+.footer-logo span{color:var(--accent)}
+.footer-note{margin-top:6px;font-size:11px;opacity:.7}
+
+/* UTIL */
+.hidden{display:none!important}
+.no-results{text-align:center;padding:60px 20px;color:var(--ink3);font-size:15px}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(191,58,24,.25);border-top-color:var(--accent);border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-stats{gap:24px}
+  .topbar-nav .topbar-btn:not(.primary){display:none}
+  .sort-tabs{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topbar" role="banner">
+  <div class="topbar-inner">
+    <a class="logo" href="#" aria-label="AstaChiara — torna alla home">
+      Asta<span>Chiara</span>
+      <span class="logo-tag" aria-label="Beta">Beta</span>
+    </a>
+    <div class="topbar-nav" role="navigation" aria-label="Navigazione principale">
+      <button class="topbar-btn" onclick="document.getElementById('come-funziona').scrollIntoView({behavior:'smooth'})">Come funziona</button>
+      <button class="topbar-btn" onclick="openSettings()" aria-label="Configura chiave API">
+        <span id="api-status-badge"></span> Impostazioni
+      </button>
+      <button class="topbar-btn primary" onclick="document.getElementById('search-section').scrollIntoView({behavior:'smooth'})">Cerca aste →</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" role="main">
+  <div class="hero-eyebrow" aria-hidden="true"><div class="hero-dot"></div> Piattaforma AI per aste immobiliari italiane</div>
+  <h1>Compra casa all'asta<br><em>senza consulenti,</em><br>senza sorprese.</h1>
+  <p class="hero-sub">Ogni asta spiegata in italiano semplice. Perizie analizzate dall'AI. Guida passo per passo. <strong>Tu al centro, non i professionisti.</strong></p>
+  <div class="hero-stats" role="list" aria-label="Statistiche di mercato">
+    <div class="hero-stat" role="listitem">
+      <div class="hero-stat-n">74.625</div>
+      <div class="hero-stat-l">immobili all'asta in Italia<br>solo nel 2025</div>
+    </div>
+    <div class="hero-stat" role="listitem">
+      <div class="hero-stat-n">11,2 Mld €</div>
+      <div class="hero-stat-l">valore totale del mercato<br>aste immobiliari</div>
+    </div>
+    <div class="hero-stat" role="listitem">
+      <div class="hero-stat-n">−35%</div>
+      <div class="hero-stat-l">risparmio medio rispetto<br>al valore di mercato</div>
+    </div>
+    <div class="hero-stat" role="listitem">
+      <div class="hero-stat-n">0 €</div>
+      <div class="hero-stat-l">costo del consulente<br>sulla nostra piattaforma</div>
+    </div>
+  </div>
+  <div class="hero-trust" id="come-funziona" aria-label="Garanzie della piattaforma">
+    <div class="trust-badge">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      Linguaggio semplice, zero gergo legale
+    </div>
+    <div class="trust-badge">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      Analisi AI in tempo reale
+    </div>
+    <div class="trust-badge">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      Dati aggiornati dai tribunali italiani
+    </div>
+    <div class="trust-badge">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Privacy garantita — nessun dato venduto
+    </div>
+  </div>
+</header>
+
+<!-- SEARCH STRIP -->
+<section class="search-strip" id="search-section" role="search" aria-label="Ricerca aste immobiliari">
+  <div class="search-inner">
+    <div class="search-field">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="q" placeholder="Cerca per città, indirizzo, tribunale…" aria-label="Cerca aste per città o indirizzo" oninput="filterCards()">
+    </div>
+    <select class="flt" id="flt-tipo" aria-label="Filtra per tipo di immobile" onchange="filterCards()">
+      <option value="">Tutti i tipi</option>
+      <option value="apt">Appartamento</option>
+      <option value="villa">Villa / Casa</option>
+      <option value="comm">Commerciale</option>
+      <option value="land">Terreno</option>
+      <option value="box">Box / Garage</option>
+    </select>
+    <select class="flt" id="flt-regione" aria-label="Filtra per regione" onchange="filterCards()">
+      <option value="">Tutte le regioni</option>
+      <option>Lombardia</option>
+      <option>Lazio</option>
+      <option>Campania</option>
+      <option>Veneto</option>
+      <option>Toscana</option>
+      <option>Sicilia</option>
+      <option>Piemonte</option>
+      <option>Emilia-Romagna</option>
+      <option>Puglia</option>
+    </select>
+    <select class="flt" id="flt-rischio" aria-label="Filtra per livello di rischio" onchange="filterCards()">
+      <option value="">Tutti i rischi</option>
+      <option value="low">✓ Basso rischio</option>
+      <option value="med">⚠ Rischio medio</option>
+      <option value="high">✗ Alto rischio</option>
+    </select>
+    <select class="flt" id="flt-prezzo" aria-label="Filtra per prezzo" onchange="filterCards()">
+      <option value="">Qualsiasi prezzo</option>
+      <option value="0-50000">Fino a €50.000</option>
+      <option value="50000-100000">€50.000 – €100.000</option>
+      <option value="100000-200000">€100.000 – €200.000</option>
+      <option value="200000-500000">€200.000 – €500.000</option>
+      <option value="500000-99999999">Oltre €500.000</option>
+    </select>
+    <button class="search-btn" onclick="filterCards()" aria-label="Applica filtri di ricerca">Filtra</button>
+  </div>
+</section>
+
+<!-- MAIN GRID -->
+<main class="main" aria-label="Lista aste immobiliari">
+  <div class="results-bar">
+    <p class="results-info" id="results-info" aria-live="polite">Caricamento…</p>
+    <div class="sort-tabs" role="group" aria-label="Ordina risultati">
+      <button class="sort-tab on" onclick="sortBy('data',this)">Più recenti</button>
+      <button class="sort-tab" onclick="sortBy('prezzo_asc',this)">Prezzo ↑</button>
+      <button class="sort-tab" onclick="sortBy('prezzo_desc',this)">Prezzo ↓</button>
+      <button class="sort-tab" onclick="sortBy('risparmio',this)">Risparmio</button>
+    </div>
+  </div>
+  <div class="cards-grid" id="cards-grid" role="list" aria-label="Aste disponibili"></div>
+  <div class="no-results hidden" id="no-results">Nessuna asta trovata con questi filtri. Prova a modificare la ricerca.</div>
+</main>
+
+<!-- MODAL DETTAGLIO ASTA -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="closeIfBg(event)">
+  <div class="modal" id="modal">
+    <div class="modal-pill" aria-hidden="true"></div>
+    <div class="modal-header">
+      <h2 class="modal-title" id="modal-title"></h2>
+      <button class="modal-close" onclick="closeModal()" aria-label="Chiudi dettaglio asta">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modal-body" role="region" aria-label="Dettaglio asta"></div>
+  </div>
+</div>
+
+<!-- SETTINGS PANEL -->
+<div class="settings-overlay" id="settings-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-title" onclick="closeSettingsIfBg(event)">
+  <div class="settings-modal">
+    <h2 class="settings-title" id="settings-title">Configurazione AI</h2>
+    <p class="settings-sub">Inserisci la tua chiave API Anthropic per attivare l'analisi AI in tempo reale delle aste e delle perizie. La chiave è salvata solo nel tuo browser.</p>
+    <label class="settings-label" for="api-key-input">Chiave API Anthropic</label>
+    <input type="password" class="settings-input" id="api-key-input" placeholder="sk-ant-api03-…" autocomplete="off" aria-describedby="api-key-note">
+    <p class="settings-note" id="api-key-note">
+      Ottieni la tua chiave su <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a> — è gratuita fino a un certo utilizzo. La chiave non viene mai inviata a server AstaChiara, solo direttamente ad Anthropic.
+    </p>
+    <div class="settings-actions">
+      <button class="btn-ghost" onclick="closeSettings()">Annulla</button>
+      <button class="btn-save" onclick="saveSettings()">Salva e attiva AI</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-logo">Asta<span>Chiara</span></div>
+    <div>La piattaforma che democratizza le aste immobiliari italiane.</div>
+    <div>Aste reali • Analisi AI • Zero consulenti • Trasparenza totale</div>
+    <div class="footer-note">⚠ Le informazioni su questa piattaforma sono a scopo orientativo. AstaChiara non fornisce consulenza legale né finanziaria. Prima di fare offerte, verifica sempre i documenti originali. © 2026 AstaChiara — Documento Beta</div>
+  </div>
+</footer>
+
+<script>
+'use strict';
+
+// ─── CONFIG API ───────────────────────────────────────────────────────────────
+// Imposta qui l'URL del tuo backend Railway dopo il deploy
+// Es: const API_BASE = 'https://astachiara-backend.up.railway.app';
+const API_BASE = (window.ASTACHIARA_API || '').replace(/\/$/, '') || null;
+
+// Dati di fallback (usati solo se l'API non è ancora configurata)
+const ASTE_FALLBACK = [
+  {
+    id:1, tipo:'apt', regione:'Lombardia', citta:'Bergamo', tribunale:'Tribunale di Bergamo',
+    titolo:'Appartamento civile — Via Amerigo Vespucci 5, Bergamo',
+    prezzo:127000, mercato:195000, mq:82, caparra:12700, rischio:'med',
+    stato:'Libero (da verificare)', asta_n:2, codice:'B2402801',
+    data:'15/06/2026', scadenza:'10/06/2026', rialzo:'€3.000',
+    composizione:'Trilocale + cucina, bagno, cantina',
+    catastale:'Foglio 23, Part. 455, Sub. 12 — Categoria A/2',
+    procedura:'Vendita sincrona telematica',
+    foto_tipo:'apt',
+    summary:'Trilocale con cantina nel centro di Bergamo. Seconda asta — prezzo ridotto del 25% dalla prima. Verificare stato occupazione.',
+    rischi:[
+      {tipo:'warn', titolo:'Seconda asta deserta', testo:'La prima asta (marzo 2026, base €169.000) è andata deserta. Questo non è necessariamente negativo: può indicare scarsa visibilità, non problemi reali. Approfondisci con il custode.'},
+      {tipo:'warn', titolo:'Stato occupazione da verificare', testo:'La perizia non specifica se l\'immobile è attualmente occupato. È fondamentale chiedere al custode prima di fare offerta. Se occupato, i tempi di liberazione possono arrivare a 18-24 mesi.'},
+      {tipo:'info', titolo:'Caparra a rischio', testo:'La caparra di €12.700 è persa se l\'offerta vince ma non riesci a completare l\'acquisto. Assicurati di avere il mutuo pre-approvato prima di partecipare.'},
+      {tipo:'safe', titolo:'Prezzo interessante', testo:'A €127.000 per 82mq a Bergamo, il prezzo/mq è di circa €1.549. Il mercato locale per questa tipologia si attesta tra €1.800 e €2.400/mq. Il margine potenziale è reale.'},
+    ],
+    passi:[
+      {t:'Contatta il custode', d:'Chiama Elisabetta Maestrini al 035213033 o scrivi a elisabetta.maestrini@gmail.com. Chiedi: immobile libero o occupato? Spese condominiali arretrate? Abusi edilizi in perizia?'},
+      {t:'Richiedi e leggi la perizia', d:'Scarica la perizia da astalegale.net (link: 2049ae030661635a8eb74eb0259f202a). Cerca le parole: "conformità urbanistica", "vincoli", "abusi", "sanatoria". Caricala qui sotto per l\'analisi AI.'},
+      {t:'Calcola il budget totale', d:'Al prezzo base aggiungi: imposte (2% su prima casa, 9% su seconda), onorari delegato (~1%), spese procedura (~1.500€), eventuali lavori. Con €127.000 base, prevedi €135.000–145.000 totali.'},
+      {t:'Registrati sul portale aste', d:'Vai su astalegale.net, crea un account gratuito, e completa la procedura di identificazione (richiedono documento d\'identità e codice fiscale).'},
+      {t:'Presenta l\'offerta', d:'Deposita la caparra di €12.700 tramite bonifico e invia l\'offerta online entro il 10/06/2026. L\'offerta minima è il prezzo base (€127.000). Puoi offrire di più in rialzi da €3.000.'},
+      {t:'Partecipa all\'asta', d:'Il 15/06/2026 segui l\'asta online in tempo reale. Se sei il miglior offerente, hai 60 giorni per completare il pagamento e ottenere il decreto di trasferimento.'},
+    ],
+    aiPrompt:'Analizza questa asta immobiliare: Appartamento 82mq a Bergamo, Via Vespucci 5. Prezzo base €127.000, valore di mercato stimato €195.000. Seconda asta (prima deserta a €169.000). Stato occupazione incerto. Categoria catastale A/2. Tribunale di Bergamo. Procedura n. B2402801. La caparra è €12.700. Dai il tuo verdetto professionale.'
+  },
+  {
+    id:2, tipo:'apt', regione:'Lombardia', citta:'Milano', tribunale:'Tribunale di Milano',
+    titolo:'Bilocale zona Navigli — Via Corsico 8, Milano',
+    prezzo:189000, mercato:310000, mq:58, caparra:18900, rischio:'low',
+    stato:'Libero', asta_n:1, codice:'MI2401234',
+    data:'20/06/2026', scadenza:'15/06/2026', rialzo:'€5.000',
+    composizione:'Bilocale, bagno, cantina al piano terra',
+    catastale:'Foglio 12, Part. 887, Sub. 4 — Categoria A/2',
+    procedura:'Vendita asincrona telematica',
+    foto_tipo:'apt',
+    summary:'Bilocale luminoso ai Navigli, piano secondo, libero. Prima asta con prezzo base competitivo. Zona ad alta domanda locativa.',
+    rischi:[
+      {tipo:'safe', titolo:'Immobile libero confermato', testo:'Il custode ha confermato che l\'appartamento è libero e accessibile. Puoi visitarlo previo appuntamento con il custode Avv. Rossi (02-55551234).'},
+      {tipo:'safe', titolo:'Conformità urbanistica in regola', testo:'La perizia attesta la piena conformità urbanistica e catastale dell\'immobile. Nessun abuso edilizio rilevato.'},
+      {tipo:'info', titolo:'Prima asta — prezzi potrebbero salire', testo:'Trattandosi della prima asta in zona molto richiesta, aspettati competizione. Il prezzo finale potrebbe avvicinarsi ai €240.000–260.000. Pianifica il tuo massimo prima di entrare.'},
+      {tipo:'warn', titolo:'Spese condominiali da verificare', testo:'La perizia segnala €2.100 di spese condominiali arretrate che passeranno al nuovo proprietario. Includili nel tuo calcolo totale.'},
+    ],
+    passi:[
+      {t:'Prenota una visita', d:'Chiama l\'Avv. Rossi al 02-55551234 per visitare l\'appartamento di persona. Non comprare mai un immobile all\'asta senza averlo visto.'},
+      {t:'Leggi la perizia completa', d:'Disponibile sul portale del Tribunale di Milano. Attenzione alle voci: stato degli impianti, anno di costruzione, eventuali lavori necessari.'},
+      {t:'Pianifica il budget massimo', d:'Base €189.000 + arretrati €2.100 + imposte (2% prima casa = ~€3.800) + spese procedura (~€2.000) = ~€197.000 totale. Decidi il tuo massimo prima di entrare.'},
+      {t:'Partecipa all\'asta', d:'Asta asincrona: puoi fare offerta online dalle ore 00:00 del 15/06/2026. Non è necessario essere connessi in diretta.'},
+    ],
+    aiPrompt:'Asta a Milano zona Navigli: bilocale 58mq libero, prima asta, base €189.000, valore perizia €310.000. Conformità urbanistica ok, €2.100 arretrati condominiali. Tribunale Milano. Zona ad alta richiesta locativa. Analizza rischi e opportunità.'
+  },
+  {
+    id:3, tipo:'villa', regione:'Toscana', citta:'Firenze', tribunale:'Tribunale di Firenze',
+    titolo:'Villa con giardino — Via delle Rose 14, Fiesole (FI)',
+    prezzo:385000, mercato:620000, mq:220, caparra:38500, rischio:'high',
+    stato:'Occupato — inquilino', asta_n:3, codice:'FI2301876',
+    data:'28/06/2026', scadenza:'23/06/2026', rialzo:'€10.000',
+    composizione:'4 camere, 2 bagni, giardino 600mq, taverna',
+    catastale:'Foglio 5, Part. 1120 — Categoria A/7 (villa)',
+    procedura:'Vendita sincrona telematica',
+    foto_tipo:'villa',
+    summary:'Villa a Fiesole con vista su Firenze. Terza asta. ATTENZIONE: immobile occupato da inquilino con contratto a canone concordato fino a 2027.',
+    rischi:[
+      {tipo:'danger', titolo:'⚠ INQUILINO TUTELATO — Lettura obbligatoria', testo:'L\'immobile è occupato da un inquilino con contratto regolare scadenza dicembre 2027. Non puoi entrare nell\'immobile prima di quella data. Significa che compreresti qualcosa che non puoi usare/vendere facilmente per 18 mesi. Calcola questo rischio con estrema attenzione.'},
+      {tipo:'danger', titolo:'Vincolo paesaggistico', testo:'L\'immobile ricade in zona soggetta a vincolo paesaggistico (art. 136 D.Lgs. 42/2004). Qualsiasi intervento edilizio richiede preventiva autorizzazione dalla Soprintendenza, con tempi e costi imprevedibili.'},
+      {tipo:'warn', titolo:'Terza asta — perché?', testo:'Questo immobile è alla terza asta consecutiva senza aggiudicazione. Il mercato ha "rifiutato" il prezzo due volte. Potrebbe esserci qualcosa nella perizia che scoraggia i compratori esperti. Leggi con attenzione.'},
+      {tipo:'info', titolo:'Spese post-acquisto elevate', testo:'La villa richiede interventi stimati in perizia tra €45.000 e €70.000 (impianti, tetto, facciata). Questo abbassa significativamente il vantaggio sul prezzo di mercato.'},
+    ],
+    passi:[
+      {t:'Leggi la perizia PRIMA di tutto', d:'Questa asta ha rischi significativi. Leggi ogni pagina della perizia, in particolare le sezioni su: vincoli urbanistici, stato degli impianti, conformità urbanistica, occupazione.'},
+      {t:'Consulta un legale specializzato', d:'Data la complessità (inquilino + vincolo paesaggistico), questa è una delle rare situazioni dove una consulenza legale è fortemente raccomandata prima dell\'offerta.'},
+      {t:'Calcola il costo reale totale', d:'Prezzo €385.000 + lavori stimati €55.000 + imposte (9% su seconda casa = €35.000) + spese = ~€485.000 totali. Il valore di mercato "libero" post-lavori sarebbe ~€620.000. Il margine c\'è, ma il rischio è alto.'},
+    ],
+    aiPrompt:'Villa 220mq a Fiesole (Firenze), terza asta, base €385.000. CRITICITÀ: inquilino con contratto fino dic-2027, vincolo paesaggistico, lavori necessari €45-70k. Due aste precedenti deserte. Analizza se conviene e quali sono i rischi principali.'
+  },
+  {
+    id:4, tipo:'apt', regione:'Campania', citta:'Napoli', tribunale:'Tribunale di Napoli',
+    titolo:'Trilocale Posillipo — Via Posillipo 88, Napoli',
+    prezzo:142000, mercato:240000, mq:95, caparra:14200, rischio:'med',
+    stato:'Libero', asta_n:1, codice:'NA2401567',
+    data:'22/06/2026', scadenza:'17/06/2026', rialzo:'€4.000',
+    composizione:'3 camere, 2 bagni, terrazza con vista mare, cantina',
+    catastale:'Foglio 18, Part. 340, Sub. 7 — Categoria A/2',
+    procedura:'Vendita asincrona telematica',
+    foto_tipo:'apt',
+    summary:'Trilocale con terrazza e vista sul golfo di Napoli a Posillipo. Prima asta, immobile libero. Zona residenziale di pregio.',
+    rischi:[
+      {tipo:'safe', titolo:'Immobile libero', testo:'Confermato libero dal custode. Visita possibile previo appuntamento.'},
+      {tipo:'warn', titolo:'Abuso edilizio sanabile', testo:'La perizia segnala un piccolo abuso edilizio (box trasformato in ripostiglio, circa 4mq) regolarizzabile con condono. Costo stimato €3.500–5.000. Non blocca la vendita ma va regolarizzato.'},
+      {tipo:'warn', titolo:'Spese condominiali arretrate', testo:'€4.800 di morosità condominiale che passano al nuovo proprietario. Include nel totale.'},
+      {tipo:'info', titolo:'Zona sismicamente attiva', testo:'Napoli è classificata zona sismica 2. Verifica in perizia la classe energetica e lo stato antisismico dell\'edificio (anno di costruzione, eventuali lavori strutturali).'},
+    ],
+    passi:[
+      {t:'Visita l\'immobile', d:'Zona Posillipo — chiedi al custode di verificare le condizioni della terrazza e degli infissi, che in ambienti marini si deteriorano rapidamente.'},
+      {t:'Risolvi l\'abuso edilizio', d:'Prima di fare offerta, ottieni una stima precisa dal Comune di Napoli per la sanatoria del ripostiglio. Solitamente procedura semplice.'},
+      {t:'Calcola il totale', d:'Base €142.000 + arretrati €4.800 + sanatoria €4.500 + imposte (2% = €2.840) = ~€154.000 totali. A Posillipo il valore di mercato è €240.000+. Margine ottimo se l\'immobile è in buono stato.'},
+    ],
+    aiPrompt:'Trilocale 95mq a Posillipo (Napoli), prima asta, base €142.000, mercato €240.000. Abuso edilizio sanabile (€3.500 stima), €4.800 arretrati condominiali, immobile libero. Vista mare. Analizza convenienza e rischi pratici.'
+  },
+  {
+    id:5, tipo:'comm', regione:'Lombardia', citta:'Milano', tribunale:'Tribunale di Milano',
+    titolo:'Locale commerciale — Via Torino 55, Milano (zona Duomo)',
+    prezzo:215000, mercato:380000, mq:65, caparra:21500, rischio:'med',
+    stato:'Occupato — affittuario commerciale', asta_n:2, codice:'MI2402890',
+    data:'25/06/2026', scadenza:'20/06/2026', rialzo:'€6.000',
+    composizione:'Locale piano terra, vetrina, magazzino, bagno di servizio',
+    catastale:'Foglio 8, Part. 234, Sub. 1 — Categoria C/1',
+    procedura:'Vendita sincrona telematica',
+    foto_tipo:'comm',
+    summary:'Locale commerciale zona Duomo con vetrina su Via Torino. Affittuario presente con contratto 6+6. Rendita annua €28.800.',
+    rischi:[
+      {tipo:'info', titolo:'Locazione in corso', testo:'Il locale è affittato a €2.400/mese (€28.800/anno, contratto 6+6 rinnovato nel 2024). Se vuoi il locale per uso diretto, devi attendere la scadenza naturale. Se vuoi un investimento, la rendita è già attiva.'},
+      {tipo:'safe', titolo:'Rendimento immediato', testo:'A €215.000 con rendita €28.800/anno, il rendimento lordo è del 13,4%. Molto al di sopra della media di mercato (5-7%). Interessante per chi cerca reddito immediato.'},
+      {tipo:'warn', titolo:'Verifica del contratto di affitto', testo:'Il contratto di affitto deve essere letto integralmente. Verifica: eventuali diritti di prelazione, clausole di recesso anticipato, chi paga le spese straordinarie.'},
+      {tipo:'info', titolo:'IVA sull\'acquisto', testo:'I locali commerciali sono spesso soggetti a IVA (22%) invece di imposta di registro. Su €215.000 questo può fare una differenza di ~€40.000. Verifica il regime IVA in perizia.'},
+    ],
+    passi:[
+      {t:'Richiedi copia del contratto di affitto', d:'Chiedi al custode la copia completa del contratto con l\'affittuario. Verifica scadenza, canone, diritto di prelazione e clausole speciali.'},
+      {t:'Verifica il regime IVA', d:'Chiedi al delegato alle vendite se la cessione è soggetta a IVA o imposta di registro. Può cambiare radicalmente il costo finale.'},
+      {t:'Decidi la tua strategia', d:'Investimento: tieni l\'affittuario e incassa €2.400/mese da subito. Uso diretto: aspetta la scadenza contratto (2026) e poi decidi.'},
+    ],
+    aiPrompt:'Locale commerciale 65mq su Via Torino a Milano (zona Duomo), seconda asta, base €215.000 (mercato €380.000). Affittuario attivo, canone €2.400/mese, contratto 6+6. Possibile IVA 22% sull\'acquisto. Analizza come investimento e come acquisto per uso diretto.'
+  },
+  {
+    id:6, tipo:'apt', regione:'Veneto', citta:'Verona', tribunale:'Tribunale di Verona',
+    titolo:'Appartamento centro storico — Via Mazzini 12, Verona',
+    prezzo:178000, mercato:285000, mq:88, caparra:17800, rischio:'low',
+    stato:'Libero', asta_n:1, codice:'VR2401023',
+    data:'18/06/2026', scadenza:'13/06/2026', rialzo:'€4.000',
+    composizione:'3 camere, 2 bagni, soppalco, cantina',
+    catastale:'Foglio 3, Part. 56, Sub. 22 — Categoria A/3',
+    procedura:'Vendita asincrona telematica',
+    foto_tipo:'apt',
+    summary:'Appartamento con soppalco nel cuore del centro storico di Verona. Prima asta, nessuna criticità rilevata in perizia. Ottima opportunità.',
+    rischi:[
+      {tipo:'safe', titolo:'Perizia senza criticità', testo:'La perizia attesta conformità urbanistica, catastale e nessun abuso edilizio. Immobile in buono stato generale, ultimo ristrutturato nel 2018.'},
+      {tipo:'safe', titolo:'Immobile libero confermato', testo:'Nessun occupante. Il custode ha effettuato sopralluogo il 05/2026 e confermato il libero accesso.'},
+      {tipo:'info', titolo:'Zona soggetta a vincolo storico', testo:'Il centro storico di Verona è patrimonio UNESCO. Modifiche agli esterni richiedono autorizzazione della Soprintendenza. Per l\'interno non ci sono vincoli particolari.'},
+    ],
+    passi:[
+      {t:'Visita l\'immobile', d:'Contatta il custode Geom. Bianchi al 045-9876543. Verifica condizioni del soppalco (struttura, altezze) e degli impianti.'},
+      {t:'Valuta il contesto', d:'Centro Verona — zona turistica ad alta domanda sia per acquisto che affitto breve. Potenziale Airbnb molto elevato (zona accesso regolamentato ma permessa locazione turistica).'},
+      {t:'Offerta', d:'Con base €178.000 e nessuna criticità, questa asta potrebbe diventare competitiva. Prepara il tuo massimo: stimiamo un finale tra €210.000 e €240.000.'},
+    ],
+    aiPrompt:'Appartamento 88mq nel centro storico di Verona (patrimonio UNESCO), prima asta, base €178.000 (mercato €285.000). Perizia senza criticità, immobile libero, ristrutturato 2018. Analizza valore, potenziale e strategia d\'offerta.'
+  },
+  {
+    id:7, tipo:'apt', regione:'Lazio', citta:'Roma', tribunale:'Tribunale di Roma',
+    titolo:'Quadrilocale Parioli — Viale delle Milizie 33, Roma',
+    prezzo:298000, mercato:520000, mq:130, caparra:29800, rischio:'low',
+    stato:'Libero', asta_n:1, codice:'RM2401789',
+    data:'30/06/2026', scadenza:'25/06/2026', rialzo:'€8.000',
+    composizione:'4 camere, 2 bagni, doppio ingresso, cantina e posto auto',
+    catastale:'Foglio 30, Part. 210, Sub. 5 — Categoria A/2',
+    procedura:'Vendita sincrona telematica',
+    foto_tipo:'apt',
+    summary:'Ampio quadrilocale ai Parioli, quartiere premium di Roma. Piano quarto con ascensore, libero, posto auto incluso.',
+    rischi:[
+      {tipo:'safe', titolo:'Nessun vizio in perizia', testo:'Perizia completa e dettagliata non riporta abusi edilizi, vincoli particolari o problemi strutturali. Impianti certificati a norma.'},
+      {tipo:'safe', titolo:'Posto auto incluso', testo:'La scheda include un posto auto (valore di mercato circa €40.000) già compreso nel prezzo base. Elemento raro e prezioso ai Parioli.'},
+      {tipo:'info', titolo:'Asta competitiva prevista', testo:'Parioli è tra le zone più richieste di Roma. Aspettati altri partecipanti qualificati. Il prezzo base di €298.000 per questo immobile è significativamente sotto mercato — probabilmente salirà a €380.000–420.000.'},
+    ],
+    passi:[
+      {t:'Prenota visita urgente', d:'Questa asta è molto attrattiva. Prenota subito una visita chiamando il delegato Dott. Ferrari al 06-12341234. Le visite sono disponibili solo in orari prefissati.'},
+      {t:'Pre-approva il mutuo', d:'Con un prezzo finale stimato €380.000+, assicurati che la tua banca abbia pre-approvato un mutuo di almeno €320.000. Senza pre-approvazione, non entrare in un\'asta competitiva.'},
+      {t:'Strategia d\'offerta', d:'Decidi il tuo massimo assoluto prima di iniziare. È facile farsi prendere dall\'euforia e superare il budget. Scrivi il numero su un foglio e rispettalo.'},
+    ],
+    aiPrompt:'Quadrilocale 130mq ai Parioli (Roma), prima asta, base €298.000 (mercato €520.000). Incluso posto auto (€40k di valore). Perizia pulita, libero, impianti a norma. Zona premium ad alta competizione. Analizza strategia e aspettative realistiche sul prezzo finale.'
+  },
+  {
+    id:8, tipo:'apt', regione:'Piemonte', citta:'Torino', tribunale:'Tribunale di Torino',
+    titolo:'Monolocale ristrutturato — Via Po 67, Torino',
+    prezzo:48000, mercato:89000, mq:38, caparra:4800, rischio:'low',
+    stato:'Libero', asta_n:2, codice:'TO2401112',
+    data:'12/06/2026', scadenza:'07/06/2026', rialzo:'€1.500',
+    composizione:'Monolocale, bagno, piccola mansarda',
+    catastale:'Foglio 11, Part. 789, Sub. 3 — Categoria A/2',
+    procedura:'Vendita asincrona telematica',
+    foto_tipo:'apt',
+    summary:'Monolocale ristrutturato su Via Po a Torino. Ottima zona universitaria. Ideale per investimento con rendita da affitto.',
+    rischi:[
+      {tipo:'safe', titolo:'Ristrutturato e a norma', testo:'La perizia attesta ristrutturazione del 2021 con nuovi impianti. Classe energetica C. Nessun intervento necessario.'},
+      {tipo:'safe', titolo:'Zona universitaria ad alta domanda', testo:'Via Po a Torino è una delle strade più richieste dagli studenti universitari. Tasso di occupazione locativa vicino al 100%. Canone di mercato stimato €650-750/mese.'},
+      {tipo:'info', titolo:'Seconda asta', testo:'Prima asta a €62.000, andata deserta. Il ribasso a €48.000 lo rende molto interessante. A €650/mese, il rendimento annuo lordo sarebbe del 16,25%.'},
+    ],
+    passi:[
+      {t:'Calcola il rendimento', d:'€48.000 prezzo base + imposte (9% seconda casa = €4.320) + spese (€1.500) = ~€54.000 totali. Rendita annua €7.800 (€650/mese). Rendimento netto: ~13%. Eccezionale.'},
+      {t:'Verifica le condizioni', d:'Contatta il custode e organizza una visita. Pur essendo ristrutturato, controlla la condizione del bagno e della cucina.'},
+      {t:'Partecipa all\'asta', d:'Asta asincrona — puoi fare offerta online dal 07/06/2026. Con la base a €48.000 e scarse alternative competitive, questo è un acquisto con buon profilo rischio/rendimento.'},
+    ],
+    aiPrompt:'Monolocale 38mq ristrutturato (2021) su Via Po Torino, seconda asta, base €48.000 (mercato €89.000). Zona universitaria, stima canone €650-750/mese. Immobile libero, a norma. Analizza come investimento da rendita.'
+  },
+  {
+    id:9, tipo:'villa', regione:'Sicilia', citta:'Palermo', tribunale:'Tribunale di Palermo',
+    titolo:'Villetta unifamiliare — Via Libertà 212, Palermo',
+    prezzo:94000, mercato:175000, mq:160, caparra:9400, rischio:'high',
+    stato:'Occupato — proprietario', asta_n:4, codice:'PA2300987',
+    data:'02/07/2026', scadenza:'27/06/2026', rialzo:'€2.500',
+    composizione:'4 camere, 2 bagni, giardino 200mq, piano seminterrato',
+    catastale:'Foglio 15, Part. 333 — Categoria A/7',
+    procedura:'Vendita sincrona telematica',
+    foto_tipo:'villa',
+    summary:'RISCHIO ALTO: quarta asta, proprietario ancora occupante. Gravi difformità catastali. Solo per acquirenti esperti che conoscono il rischio.',
+    rischi:[
+      {tipo:'danger', titolo:'QUARTA ASTA — Proprietario occupante', testo:'Il proprietario esecutato è ancora nell\'immobile. La liberazione forzosa richiederà un procedimento giudiziario separato. Stimiamo 12–24 mesi dopo l\'aggiudicazione prima di poter accedere. NON adatto a chi ha fretta o necessita del mutuo.'},
+      {tipo:'danger', titolo:'Gravi difformità catastali', testo:'La perizia segnala che il piano seminterrato (circa 40mq) è stato trasformato in abitazione senza concessione edilizia. La sanatoria è incerta (zona soggetta a vincolo idrogeologico). Potenziale abbattimento dell\'abuso da parte del Comune.'},
+      {tipo:'warn', titolo:'Quattro aste deserte — segnale forte', testo:'Questo immobile è stato rifiutato quattro volte dal mercato. I professionisti del settore conoscono qualcosa che il prezzo non riflette. Approfondisci prima di procedere.'},
+      {tipo:'info', titolo:'Prezzo stracciato — perché?', testo:'A €94.000 per 160mq a Palermo, il prezzo sembra incredibile. Lo è. Il mercato sconta pesantemente i rischi di liberazione, le difformità e l\'incertezza giuridica. Non lasciarti ingannare dal prezzo basso.'},
+    ],
+    passi:[
+      {t:'ATTENZIONE: questa asta non è per tutti', d:'Prima di procedere, valuta onestamente se hai: esperienza in aste complesse, capacità di sostenere 2 anni di costi senza accedere all\'immobile, un legale di fiducia specializzato, e sufficiente liquidità (mutuo difficile da ottenere su immobili con abusi non sanabili).'},
+      {t:'Consulta un avvocato specializzato', d:'Data la complessità, è indispensabile una consulenza legale preventiva. Cerca un legale specializzato in esecuzioni immobiliari e diritto urbanistico siciliano.'},
+    ],
+    aiPrompt:'Villetta 160mq a Palermo, quarta asta, base €94.000. CRITICITÀ GRAVI: proprietario occupante, difformità catastale con seminterrato abusivo (sanatoria incerta, zona vincolo idrogeologico), 4 aste consecutive deserte. Analizza i rischi reali e se ci sono scenari in cui può valere la pena.'
+  },
+  {
+    id:10, tipo:'apt', regione:'Emilia-Romagna', citta:'Bologna', tribunale:'Tribunale di Bologna',
+    titolo:'Trilocale zona universitaria — Via Zamboni 45, Bologna',
+    prezzo:162000, mercato:265000, mq:78, caparra:16200, rischio:'low',
+    stato:'Libero', asta_n:1, codice:'BO2401345',
+    data:'19/06/2026', scadenza:'14/06/2026', rialzo:'€4.000',
+    composizione:'3 camere, bagno, studio, cantina',
+    catastale:'Foglio 7, Part. 445, Sub. 8 — Categoria A/2',
+    procedura:'Vendita asincrona telematica',
+    foto_tipo:'apt',
+    summary:'Trilocale in ottima posizione nella zona universitaria di Bologna. Prima asta, immobile libero. Potenziale di rendita locativa molto elevato.',
+    rischi:[
+      {tipo:'safe', titolo:'Perizia ottimale', testo:'Nessuna criticità segnalata. Conformità urbanistica e catastale certificate. Classe energetica B (efficiente).'},
+      {tipo:'safe', titolo:'Zona con altissima domanda', testo:'Via Zamboni è nel cuore del quartiere universitario. Tasso di occupazione locativa vicino al 98%. Canone stimato €1.200/mese (3 stanze a studenti).'},
+      {tipo:'info', titolo:'Asta competitiva', testo:'Il profilo di rischio basso e la location attrattiva renderanno questa asta competitiva. Prepati a offerte fino a €210.000.'},
+    ],
+    passi:[
+      {t:'Analisi rendimento', d:'Base €162.000 + imposte + spese = ~€175.000 totali. Rendita €14.400/anno. Rendimento lordo 8,2%. Ottimo per investimento a lungo termine.'},
+      {t:'Visita obbligatoria', d:'Contatta il custode Ing. Marino al 051-8765432. Presta attenzione allo stato degli impianti e della cucina.'},
+      {t:'Partecipa', d:'Asta asincrona dal 14/06. Con il profilo rischio/rendimento eccellente, questa asta potrebbe concludersi intorno a €200.000. Decidi il tuo massimo.'},
+    ],
+    aiPrompt:'Trilocale 78mq zona universitaria Bologna (Via Zamboni), prima asta, base €162.000 (mercato €265.000). Perizia senza criticità, libero, classe B. Potenziale rendita €1.200/mese da stanze. Analizza come investimento e strategia d\'offerta.'
+  },
+  {
+    id:11, tipo:'box', regione:'Lombardia', citta:'Milano', tribunale:'Tribunale di Milano',
+    titolo:'Box doppio — Via Padova 122, Milano',
+    prezzo:32000, mercato:58000, mq:36, caparra:3200, rischio:'low',
+    stato:'Libero', asta_n:1, codice:'MI2402001',
+    data:'10/06/2026', scadenza:'05/06/2026', rialzo:'€1.000',
+    composizione:'Box doppio, 36mq, accesso con telecomando, luce',
+    catastale:'Foglio 22, Part. 678, Sub. 44 — Categoria C/6',
+    procedura:'Vendita asincrona telematica',
+    foto_tipo:'box',
+    summary:'Box doppio in zona servita di Milano. Prima asta, nessuna criticità. Ottimo investimento: alta domanda di box in zona.',
+    rischi:[
+      {tipo:'safe', titolo:'Acquisto semplice', testo:'I box sono tra le categorie catastali più semplici da acquistare all\'asta: nessun occupante, nessun vincolo urbanistico complesso, burocrazia minima.'},
+      {tipo:'safe', titolo:'Rendita da affitto', testo:'Box doppio in zona Loreto/Padova: canone di mercato €180-220/mese. A €32.000 base, rendimento lordo 6,75%-8,25%.'},
+      {tipo:'info', titolo:'IVA 22% se acquistante con partita IVA', testo:'Se acquisti tramite azienda o partita IVA, l\'acquisto di box è soggetto a IVA 22%. Come privato è imposta di registro 9%.'},
+    ],
+    passi:[
+      {t:'Calcola', d:'Base €32.000 + imposta di registro 9% (€2.880) + spese procedura €800 = ~€35.700 totali. Rendita €200/mese = €2.400/anno. Rendimento lordo 6,7%.'},
+      {t:'Asta asincrona', d:'Puoi fare offerta online dal 05/06. Probabilmente poche offerte su questo lotto — buona possibilità di aggiudicazione al prezzo base.'},
+    ],
+    aiPrompt:'Box doppio 36mq Milano zona Padova, prima asta, base €32.000 (mercato €58.000). Immobile libero, nessuna criticità. Stima rendita €200/mese. Analizza come investimento e rischi.'
+  },
+  {
+    id:12, tipo:'apt', regione:'Puglia', citta:'Bari', tribunale:'Tribunale di Bari',
+    titolo:'Bilocale fronte mare — Lungomare Starita 8, Bari',
+    prezzo:88000, mercato:160000, mq:62, caparra:8800, rischio:'med',
+    stato:'Libero', asta_n:2, codice:'BA2401234',
+    data:'14/06/2026', scadenza:'09/06/2026', rialzo:'€2.500',
+    composizione:'2 camere, bagno, balcone con vista mare',
+    catastale:'Foglio 9, Part. 234, Sub. 5 — Categoria A/2',
+    procedura:'Vendita sincrona telematica',
+    foto_tipo:'apt',
+    summary:'Bilocale sul lungomare di Bari con vista mare dal balcone. Seconda asta, libero. Umidità da verificare in perizia.',
+    rischi:[
+      {tipo:'warn', titolo:'Umidità da risalita segnalata', testo:'La perizia segnala problemi di umidità da risalita al piano inferiore dell\'immobile. Richiederà trattamento di impermeabilizzazione. Costo stimato €4.000–8.000.'},
+      {tipo:'warn', titolo:'Infissi da sostituire', testo:'Gli infissi sono originali degli anni \'90 e non a norma termicamente. Sostituzione stimata €6.000–9.000.'},
+      {tipo:'safe', titolo:'Vista e posizione eccellenti', testo:'Fronte mare su lungomare di Bari è posizione rara. Potenziale locazione turistica estiva €800-1.200/settimana in alta stagione.'},
+      {tipo:'info', titolo:'Stima dei lavori', d:'Dopo umidità e infissi, preventiva ~€15.000 di lavori. Con base €88.000 + lavori €15.000 + spese = ~€110.000 totali su un mercato a €160.000. Margine ancora interessante.'},
+    ],
+    passi:[
+      {t:'Sopralluogo tecnico', d:'Porta un perito o geometra durante la visita per valutare l\'entità dell\'umidità e altri eventuali problemi strutturali.'},
+      {t:'Calcola i lavori', d:'Ottieni un preventivo reale prima dell\'asta. Solo con i numeri esatti puoi decidere il tuo massimo.'},
+      {t:'Partecipa', d:'Con base €88.000 e i lavori preventivati, se il totale finale sta sotto €115.000, l\'acquisto ha senso. Imposta il tuo massimo di conseguenza.'},
+    ],
+    aiPrompt:'Bilocale 62mq fronte mare a Bari, seconda asta, base €88.000 (mercato €160.000). Criticità: umidità da risalita (€4-8k) e infissi da sostituire (€6-9k). Immobile libero, vista mare, potenziale locazione turistica. Analizza convenienza netta dopo lavori.'
+  },
+];
+
+];
+
+// ─── STATO APP ────────────────────────────────────────────────────────────────
+let currentSort = 'data';
+let ASTE = [...ASTE_FALLBACK];
+let isLoading = false;
+let currentOffset = 0;
+const PAGE_SIZE = 48;
+
+// ── Banner stato API ──────────────────────────────────────────────────────────
+function showApiBanner(msg, type = 'info') {
+  let b = document.getElementById('api-banner');
+  if (!b) {
+    b = document.createElement('div');
+    b.id = 'api-banner';
+    b.style.cssText = `position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:10px 20px;border-radius:8px;font-size:13px;font-weight:500;z-index:999;box-shadow:0 4px 16px rgba(0,0,0,.15);max-width:90vw;text-align:center;transition:opacity .3s`;
+    document.body.appendChild(b);
+  }
+  b.textContent = msg;
+  b.style.background = type === 'ok' ? 'var(--safe-bg)' : type === 'err' ? 'var(--danger-bg)' : 'var(--bg2)';
+  b.style.color = type === 'ok' ? 'var(--safe)' : type === 'err' ? 'var(--danger)' : 'var(--ink2)';
+  b.style.opacity = '1';
+  if (type !== 'loading') setTimeout(() => b.style.opacity = '0', 4000);
+}
+
+// ─── SETTINGS & API KEY ───────────────────────────────────────────────────────
+function getKey(){ return localStorage.getItem('ac_apikey') || ''; }
+function openSettings(){ document.getElementById('api-key-input').value=getKey(); document.getElementById('settings-overlay').classList.add('open'); }
+function closeSettings(){ document.getElementById('settings-overlay').classList.remove('open'); }
+function closeSettingsIfBg(e){ if(e.target===document.getElementById('settings-overlay')) closeSettings(); }
+function saveSettings(){
+  const k = document.getElementById('api-key-input').value.trim();
+  if(k) localStorage.setItem('ac_apikey',k); else localStorage.removeItem('ac_apikey');
+  updateApiStatus();
+  closeSettings();
+}
+function updateApiStatus(){
+  const k = getKey();
+  const badge = document.getElementById('api-status-badge');
+  if(badge) badge.innerHTML = k ? '<span class="api-status api-ok">● AI attiva</span>' : '<span class="api-status api-no">● AI non configurata</span>';
+}
+
+// ─── FORMAT ───────────────────────────────────────────────────────────────────
+const eur = n => new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+const pct = (a,b) => Math.round((1-a/b)*100);
+
+// ─── FETCH DA API ─────────────────────────────────────────────────────────────
+async function fetchFromAPI(params = {}) {
+  if (!API_BASE) return null;
+  const qs = new URLSearchParams();
+  Object.entries(params).forEach(([k, v]) => { if (v != null && v !== '') qs.set(k, v); });
+  try {
+    showApiBanner('⏳ Caricamento aste in tempo reale…', 'loading');
+    const r = await fetch(`${API_BASE}/api/aste?${qs}`, { signal: AbortSignal.timeout(12000) });
+    const data = await r.json();
+    if (!data.ok) throw new Error(data.error);
+    showApiBanner(`✓ ${data.total} aste reali caricate da astalegale.net`, 'ok');
+    return data;
+  } catch (err) {
+    showApiBanner(`⚠ API non raggiungibile — dati dimostrativi`, 'err');
+    console.warn('API fetch failed:', err.message);
+    return null;
+  }
+}
+
+// ─── RENDER CARDS ─────────────────────────────────────────────────────────────
+function renderCards(list){
+  const grid = document.getElementById('cards-grid');
+  const noR = document.getElementById('no-results');
+  const info = document.getElementById('results-info');
+  if(!list.length){
+    grid.innerHTML='';
+    noR.classList.remove('hidden');
+    info.textContent='Nessuna asta trovata';
+    return;
+  }
+  noR.classList.add('hidden');
+  info.innerHTML = `<strong>${list.length}</strong> aste trovate`;
+  const riskLabel = {low:'Basso rischio',med:'Rischio medio',high:'Alto rischio'};
+  grid.innerHTML = list.map(a=>`
+    <article class="card" role="listitem" tabindex="0" aria-label="${a.titolo}, prezzo ${eur(a.prezzo)}" onclick="openModal(${a.id})" onkeydown="if(event.key==='Enter'||event.key===' ')openModal(${a.id})">
+      <div class="card-photo">
+        <div class="card-photo-placeholder photo-${a.foto_tipo}" aria-hidden="true">${{apt:'🏠',villa:'🏡',comm:'🏪',land:'🌿',box:'🅿️'}[a.tipo]||'🏠'}</div>
+        <div class="card-photo-overlay" aria-hidden="true"></div>
+        <div class="card-top-badges" aria-hidden="true">
+          <span class="city-chip">${a.citta.toUpperCase()}</span>
+          <span class="risk-chip rc-${a.rischio}">${riskLabel[a.rischio]}</span>
+        </div>
+        <div class="risk-stripe rs-${a.rischio}" aria-hidden="true"></div>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">${a.titolo}</h3>
+        <div class="card-price" aria-label="Prezzo base ${eur(a.prezzo)}, valore di mercato ${eur(a.mercato)}, risparmio ${pct(a.prezzo,a.mercato)}%">
+          <span class="price-base">${eur(a.prezzo)}</span>
+          <span class="price-mkt" aria-label="Valore mercato">${eur(a.mercato)}</span>
+          <span class="price-save">−${pct(a.prezzo,a.mercato)}%</span>
+        </div>
+        <p class="card-summary">${a.summary}</p>
+        <div class="card-footer">
+          <span class="card-date">⏱ ${a.data}</span>
+          <button class="card-cta" aria-label="Analizza asta ${a.titolo}">Analizza →</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+// ─── FILTER & SORT ────────────────────────────────────────────────────────────
+async function filterCards(){
+  const q       = document.getElementById('q').value;
+  const tipo    = document.getElementById('flt-tipo').value;
+  const regione = document.getElementById('flt-regione').value;
+  const rischio = document.getElementById('flt-rischio').value;
+  const pRaw    = document.getElementById('flt-prezzo').value;
+  const [prezzoMin, prezzoMax] = pRaw ? pRaw.split('-').map(Number) : [null, null];
+
+  // Prova prima l'API
+  const apiData = await fetchFromAPI({ q, tipo, regione, rischio, prezzoMin, prezzoMax, sort: currentSort, limit: PAGE_SIZE, offset: 0 });
+
+  if (apiData) {
+    ASTE = apiData.aste;
+    // Normalizza campi API → formato frontend
+    ASTE = ASTE.map(normalizeApiAsta);
+    renderCards(ASTE);
+    document.getElementById('results-info').innerHTML = `<strong>${apiData.total}</strong> aste reali trovate`;
+    return;
+  }
+
+  // Fallback locale
+  let list = ASTE_FALLBACK.filter(a => {
+    if(q && !a.titolo.toLowerCase().includes(q.toLowerCase()) && !a.citta.toLowerCase().includes(q.toLowerCase())) return false;
+    if(tipo && a.tipo !== tipo) return false;
+    if(regione && a.regione !== regione) return false;
+    if(rischio && a.rischio !== rischio) return false;
+    if(prezzoMin && a.prezzo < prezzoMin) return false;
+    if(prezzoMax && a.prezzo > prezzoMax) return false;
+    return true;
+  });
+  list = sortList(list);
+  renderCards(list);
+  document.getElementById('results-info').innerHTML = `<strong>${list.length}</strong> aste (dati demo)`;
+}
+
+// Adatta un'asta dall'API al formato del frontend
+function normalizeApiAsta(a) {
+  return {
+    ...a,
+    id: a.codice || a.id,
+    foto_tipo: a.tipo || 'apt',
+    aiPrompt: `${a.titolo}. Prezzo base: ${eur(a.prezzo)}, valore mercato: ${eur(a.mercato)}, ${a.mq}mq, ${a.asta_n}ª asta, stato: ${a.stato}. Tribunale: ${a.tribunale}. Analizza rischi e opportunità.`,
+    rischi: Array.isArray(a.rischi) ? a.rischi : [],
+    passi:  Array.isArray(a.passi)  ? a.passi  : [],
+  };
+}
+
+function sortList(list){
+  return [...list].sort((a,b)=>{
+    if(currentSort==='prezzo_asc') return a.prezzo-b.prezzo;
+    if(currentSort==='prezzo_desc') return b.prezzo-a.prezzo;
+    if(currentSort==='risparmio') return pct(a.prezzo,a.mercato)<pct(b.prezzo,b.mercato)?1:-1;
+    return a.id-b.id;
+  });
+}
+
+function sortBy(key, btn){
+  currentSort = key;
+  document.querySelectorAll('.sort-tab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  filterCards();
+}
+
+// ─── MODAL ────────────────────────────────────────────────────────────────────
+function openModal(id){
+  const a = ASTE.find(x=>x.id===id);
+  if(!a) return;
+  document.getElementById('modal-title').textContent = a.titolo;
+  const tipoIco = {warn:'⚠',danger:'✗',safe:'✓',info:'ℹ'};
+  document.getElementById('modal-body').innerHTML=`
+    <div class="kpi-grid" role="list" aria-label="Dati principali dell'asta">
+      <div class="kpi-card" role="listitem"><div class="kpi-label">Prezzo base</div><div class="kpi-value accent" aria-label="Prezzo base ${eur(a.prezzo)}">${eur(a.prezzo)}</div></div>
+      <div class="kpi-card" role="listitem"><div class="kpi-label">Valore mercato</div><div class="kpi-value">${eur(a.mercato)}</div></div>
+      <div class="kpi-card" role="listitem"><div class="kpi-label">Risparmio potenziale</div><div class="kpi-value" style="color:var(--safe)">−${pct(a.prezzo,a.mercato)}%</div></div>
+      <div class="kpi-card" role="listitem"><div class="kpi-label">Superficie</div><div class="kpi-value">${a.mq} m²</div></div>
+      <div class="kpi-card" role="listitem"><div class="kpi-label">Caparra richiesta</div><div class="kpi-value">${eur(a.caparra)}</div></div>
+      <div class="kpi-card" role="listitem"><div class="kpi-label">Numero asta</div><div class="kpi-value">${a.asta_n}ª asta</div></div>
+    </div>
+
+    <div class="sec-title">Dettagli immobile</div>
+    <div class="detail-table" role="table" aria-label="Dati catastali e procedurali">
+      <div class="detail-row" role="row"><span class="dl">Composizione</span><span class="dv">${a.composizione}</span></div>
+      <div class="detail-row" role="row"><span class="dl">Dati catastali</span><span class="dv">${a.catastale}</span></div>
+      <div class="detail-row" role="row"><span class="dl">Procedura</span><span class="dv">${a.procedura}</span></div>
+      <div class="detail-row" role="row"><span class="dl">Tribunale</span><span class="dv">${a.tribunale}</span></div>
+      <div class="detail-row" role="row"><span class="dl">Rialzo minimo</span><span class="dv">${a.rialzo}</span></div>
+      <div class="detail-row" role="row"><span class="dl">Stato immobile</span><span class="dv">${a.stato}</span></div>
+      <div class="detail-row" role="row"><span class="dl">Scadenza offerte</span><span class="dv">${a.scadenza}</span></div>
+      <div class="detail-row" role="row"><span class="dl">Codice procedura</span><span class="dv">${a.codice}</span></div>
+    </div>
+
+    <div class="sec-title" id="risks-title">Analisi rischi — in italiano semplice</div>
+    <div role="list" aria-labelledby="risks-title">
+      ${a.rischi.map(r=>`
+        <div class="alert ${r.tipo==='danger'?'danger':r.tipo}" role="listitem">
+          <span class="alert-ico" aria-hidden="true">${tipoIco[r.tipo]||'ℹ'}</span>
+          <div class="alert-content"><strong>${r.titolo}</strong>${r.testo}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="sec-title" id="steps-title">Come partecipare — guida passo per passo</div>
+    <div class="steps-list" role="list" aria-labelledby="steps-title">
+      ${a.passi.map((p,i)=>`
+        <div class="step-item" role="listitem">
+          <div class="step-num" aria-hidden="true">${i+1}</div>
+          <div class="step-txt">
+            <div class="step-t">${p.t}</div>
+            <div class="step-d">${p.d}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="ai-panel" role="region" aria-label="Analisi AI dell'asta">
+      <div class="ai-header">
+        <div class="ai-dot" aria-hidden="true"></div>
+        <div class="ai-header-title">Analisi AI approfondita</div>
+        <button class="ai-run-btn" id="ai-btn-${a.id}" onclick="runAI(${a.id})" aria-label="Avvia analisi AI per questa asta">Analizza con AI →</button>
+      </div>
+      <div class="ai-body" id="ai-body-${a.id}" aria-live="polite" aria-label="Risultato analisi AI">Premi il pulsante per ricevere un'analisi dettagliata da Claude AI: verdetto, rischi principali, consiglio pratico immediato.</div>
+    </div>
+
+    <div class="pdf-panel" role="region" aria-label="Carica perizia per analisi">
+      <div class="sec-title">Carica la perizia — analisi AI dei documenti</div>
+      <div class="pdf-drop" id="pdf-drop-${a.id}" onclick="document.getElementById('pdf-input-${a.id}').click()" ondragover="e=>e.preventDefault()" ondrop="handleDrop(event,${a.id})" role="button" tabindex="0" aria-label="Clicca o trascina qui la perizia PDF per l'analisi" onkeydown="if(event.key==='Enter'||event.key===' ')document.getElementById('pdf-input-${a.id}').click()">
+        <div class="pdf-drop-ico" aria-hidden="true">📄</div>
+        <div class="pdf-drop-label">Trascina qui la perizia o l'avviso di vendita</div>
+        <div class="pdf-drop-sub">Formati accettati: PDF, JPG, PNG · <span>Clicca per selezionare il file</span></div>
+      </div>
+      <input type="file" id="pdf-input-${a.id}" accept=".pdf,image/*" aria-label="Seleziona file perizia" onchange="handleFileSelect(event,${a.id})">
+      <div class="pdf-result" id="pdf-result-${a.id}" role="status" aria-live="polite">
+        <div class="pdf-result-title">Analisi perizia</div>
+        <div id="pdf-result-text-${a.id}"></div>
+      </div>
+    </div>
+  `;
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function closeIfBg(e){ if(e.target===document.getElementById('overlay')) closeModal(); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') { closeModal(); closeSettings(); } });
+
+// ─── AI ANALYSIS ──────────────────────────────────────────────────────────────
+async function runAI(id){
+  const a = ASTE.find(x=>x.id===id);
+  const btn = document.getElementById(`ai-btn-${id}`);
+  const body = document.getElementById(`ai-body-${id}`);
+  const key = getKey();
+  if(!key){
+    body.innerHTML='<span style="color:var(--warn)">⚠ Configura prima la tua chiave API Anthropic nelle <button onclick="openSettings()" style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:13px;padding:0;text-decoration:underline">Impostazioni</button> per usare questa funzione.</span>';
+    return;
+  }
+  btn.disabled=true;
+  btn.innerHTML='<span class="spinner"></span>Analisi in corso…';
+  body.className='ai-body loading';
+  body.textContent='Claude sta analizzando l\'asta…';
+  try{
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:`Sei AstaChiara AI, un esperto di aste immobiliari italiane. Parli in modo semplice e diretto al cittadino comune. Non usi gergo legale senza spiegarlo. Struttura SEMPRE la risposta in esattamente 3 sezioni con queste intestazioni precise:
+
+🔵 VERDETTO
+(2-3 righe: conviene o no, e perché in modo diretto)
+
+🔴 RISCHI PRINCIPALI
+(elenca 2-4 rischi specifici, uno per riga, con spiegazione pratica)
+
+🟢 IL MIO CONSIGLIO
+(cosa fare CONCRETAMENTE nei prossimi 48 ore come primo passo)
+
+Sii diretto, onesto, non fare giri di parole. Se l'asta è rischiosa, dillo chiaramente.`,
+        messages:[{role:'user',content:`Analizza questa asta immobiliare e dammi il tuo verdetto:\n\n${a.aiPrompt}`}]
+      })
+    });
+    const data = await res.json();
+    if(data.error){ throw new Error(data.error.message); }
+    const txt = data.content?.[0]?.text || 'Nessuna risposta ricevuta.';
+    body.className='ai-body';
+    body.innerHTML='';
+    typeText(body, txt);
+    btn.innerHTML='✓ Analisi completata';
+  }catch(err){
+    body.className='ai-body';
+    body.innerHTML=`<span style="color:var(--danger)">⚠ Errore: ${err.message}. Verifica la chiave API nelle Impostazioni.</span>`;
+    btn.disabled=false;
+    btn.textContent='Riprova';
+  }
+}
+
+function typeText(el,text){
+  el.innerHTML='';
+  const lines=text.split('\n');
+  let li=0,ci=0;
+  const cur=document.createElement('span');
+  cur.className='cursor';
+  el.appendChild(cur);
+  function tick(){
+    if(li>=lines.length){cur.remove();return;}
+    const line=lines[li];
+    if(ci<line.length){
+      el.insertBefore(document.createTextNode(line[ci]),cur);
+      ci++;
+      setTimeout(tick,12);
+    }else{
+      el.insertBefore(document.createElement('br'),cur);
+      li++;ci=0;
+      setTimeout(tick,30);
+    }
+  }
+  tick();
+}
+
+// ─── PDF HANDLING ─────────────────────────────────────────────────────────────
+function handleDrop(e,id){ e.preventDefault(); const f=e.dataTransfer?.files?.[0]; if(f) analyzeDoc(f,id); }
+function handleFileSelect(e,id){ const f=e.target.files?.[0]; if(f) analyzeDoc(f,id); }
+
+async function analyzeDoc(file,id){
+  const result = document.getElementById(`pdf-result-${id}`);
+  const resultText = document.getElementById(`pdf-result-text-${id}`);
+  const key = getKey();
+  if(!key){
+    result.classList.add('show');
+    resultText.innerHTML='<span style="color:var(--warn)">⚠ Configura prima la chiave API nelle <button onclick="openSettings()" style="background:none;border:none;color:var(--accent);cursor:pointer;text-decoration:underline">Impostazioni</button>.</span>';
+    return;
+  }
+  result.classList.add('show');
+  resultText.innerHTML='<span class="spinner"></span> Lettura documento in corso…';
+  const isImage = file.type.startsWith('image/');
+  const isPDF = file.type==='application/pdf';
+  if(!isImage && !isPDF){
+    resultText.textContent='Formato non supportato. Carica un PDF o un\'immagine.';
+    return;
+  }
+  const b64 = await new Promise((ok,err)=>{
+    const r=new FileReader();
+    r.onload=()=>ok(r.result.split(',')[1]);
+    r.onerror=()=>err(new Error('Lettura file fallita'));
+    r.readAsDataURL(file);
+  });
+  const msgContent = isImage
+    ? [{type:'image',source:{type:'base64',media_type:file.type,data:b64}},{type:'text',text:'Questo è un documento di un\'asta immobiliare italiana (perizia, avviso di vendita, o ordinanza). Analizzalo in italiano semplice e rispondi con: 1) STATO IMMOBILE: è libero o occupato? 2) VINCOLI: ci sono ipoteche residue, vincoli urbanistici, paesaggistici, o abusi edilizi? 3) SPESE NASCOSTE: ci sono oneri condominiali, spese di procedura, o costi che il compratore dovrà sostenere? 4) SEMAFORO FINALE: verde (acquisto sicuro), giallo (attenzione ad alcuni aspetti), o rosso (rischi gravi). Sii specifico e diretto.'}]
+    : [{type:'document',source:{type:'base64',media_type:'application/pdf',data:b64}},{type:'text',text:'Questo è un documento di un\'asta immobiliare italiana. Analizzalo in italiano semplice e rispondi con: 1) STATO IMMOBILE: è libero o occupato? 2) VINCOLI: ci sono ipoteche residue, vincoli urbanistici, paesaggistici, o abusi edilizi? 3) SPESE NASCOSTE: ci sono oneri condominiali, spese di procedura, o costi che il compratore dovrà sostenere? 4) SEMAFORO FINALE: verde (acquisto sicuro), giallo (attenzione ad alcuni aspetti), o rosso (rischi gravi). Sii specifico e diretto.'}];
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1200,messages:[{role:'user',content:msgContent}]})
+    });
+    const data=await res.json();
+    if(data.error) throw new Error(data.error.message);
+    const txt=data.content?.[0]?.text||'Nessuna risposta.';
+    resultText.innerHTML='';
+    typeText(resultText,txt);
+  }catch(err){
+    resultText.innerHTML=`<span style="color:var(--danger)">⚠ Errore: ${err.message}</span>`;
+  }
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+updateApiStatus();
+
+// Carica dati all'avvio
+(async () => {
+  const apiData = await fetchFromAPI({ sort: 'data', limit: PAGE_SIZE, offset: 0 });
+  if (apiData && apiData.aste.length) {
+    ASTE = apiData.aste.map(normalizeApiAsta);
+    renderCards(ASTE);
+    document.getElementById('results-info').innerHTML = `<strong>${apiData.total}</strong> aste reali da astalegale.net`;
+    // Aggiorna hero stats con dati reali
+    if (apiData.stats) {
+      const s = apiData.stats;
+      // Potresti aggiornare i numeri in hero qui se vuoi
+    }
+  } else {
+    // Fallback demo
+    renderCards(sortList([...ASTE_FALLBACK]));
+    document.getElementById('results-info').innerHTML = `<strong>${ASTE_FALLBACK.length}</strong> aste (demo — configura l'API per dati reali)`;
+    if (!API_BASE) {
+      showApiBanner('⚙ API non configurata — vedi istruzioni nel README per collegare il backend', 'info');
+    }
+  }
+})();
+</script>
+</body>
+</html>
